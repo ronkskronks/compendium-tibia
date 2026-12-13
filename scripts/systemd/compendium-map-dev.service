@@ -1,0 +1,12 @@
+[Unit]
+Description=Compendium Tibia map, test version (mymap-dev)
+
+[Service]
+WorkingDirectory=%h/compendium-tibia
+ExecStart=%h/compendium-tibia/.venv/bin/compendium-tibia map-serve --port 8766 --dist %h/compendium-tibia/apps/tibia-map-dev/dist --sets-dir %h/compendium-tibia/data/geospatial/markers-dev --editable
+Environment=PYTHONUNBUFFERED=1
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

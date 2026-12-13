@@ -1,0 +1,426 @@
+#map {
+	width: 100%;
+	background: #000;
+	position: relative;
+	overflow: hidden;
+}
+
+#map canvas {
+	width: 100%;
+	height: 100%;
+	display: block;
+	image-rendering: pixelated;
+	image-rendering: crisp-edges;
+}
+
+/* Floating custom HUD control panel. */
+.map-controls {
+	position: absolute;
+	top: 15px;
+	left: 15px;
+	z-index: 1000;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	background: rgba(255, 255, 255, 0.9);
+	border: 1px solid rgba(0, 0, 0, 0.15);
+	border-radius: 6px;
+	padding: 6px;
+	box-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
+}
+
+.map-control-group {
+	display: flex;
+	flex-direction: column;
+	background: #fff;
+	border: 1px solid rgba(0, 0, 0, 0.05);
+	border-radius: 4px;
+	overflow: hidden;
+}
+
+.map-btn {
+	background: transparent;
+	border: none;
+	color: #333;
+	text-decoration: none;
+	font-family: sans-serif;
+	width: 30px;
+	height: 30px;
+	font-size: 14px;
+	font-weight: bold;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	outline: none;
+	border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.map-btn:last-child {
+	border-bottom: none;
+}
+
+.map-btn:hover,
+.map-btn:focus-visible {
+	background-color: #f4f4f4;
+}
+
+.map-btn:focus-visible {
+	outline: 2px solid #005fcc;
+	outline-offset: -2px;
+}
+
+.map-btn:active {
+	transform: scale(0.95);
+}
+
+.map-btn.active {
+	background-color: #ccc;
+	color: #000;
+}
+
+.map-floor-display {
+	color: #333;
+	font-size: 16px;
+	font-weight: bold;
+	text-align: center;
+	padding: 4px 0;
+	user-select: none;
+	background: #eee;
+	font-family: sans-serif;
+	border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Coordinate HUD display. */
+.coords-overlay {
+	position: absolute;
+	bottom: 15px;
+	left: 15px;
+	z-index: 1000;
+	background: rgba(255, 255, 255, 0.9);
+	border: 1px solid rgba(0, 0, 0, 0.15);
+	border-radius: 5px;
+	padding: 4px 8px;
+	color: #333;
+	font-size: 11px;
+	font-family: sans-serif;
+	box-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
+	display: flex;
+	gap: 12px;
+}
+
+.coords-overlay span {
+	font-weight: bold;
+}
+
+/* Tooltip popup bubble for markers. */
+.map-marker-tooltip {
+	position: absolute;
+	background: rgba(20, 20, 20, 0.95);
+	border: 1px solid rgba(255, 255, 255, 0.15);
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+	padding: 6px 10px;
+	border-radius: 6px;
+	color: #fff;
+	font-size: 11px;
+	font-family: sans-serif;
+	pointer-events: none;
+	z-index: 10000;
+	display: none;
+	white-space: nowrap;
+}
+
+/* Subarea labels and dimming. */
+.map-labels-container {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 0;
+	height: 0;
+	z-index: 900;
+	pointer-events: none;
+}
+
+.map-subarea-label {
+	position: absolute;
+	background: transparent;
+	border: none;
+	text-align: center;
+	transform: translate(-50%, -50%);
+	pointer-events: none;
+}
+
+.map-subarea-label span {
+	white-space: nowrap;
+	color: #fff;
+	text-shadow:
+		-1px -1px 0 #000,
+		1px -1px 0 #000,
+		-1px 1px 0 #000,
+		1px 1px 0 #000;
+	font-weight: bold;
+	font-size: 11px;
+	font-family: sans-serif;
+	pointer-events: auto;
+	cursor: default;
+	transition: opacity 0.15s;
+}
+
+.map-dimmed .map-subarea-label span {
+	opacity: 0.35;
+}
+
+.map-dimmed .map-subarea-label.active span {
+	opacity: 1;
+}
+
+/* Pseudo fullscreen mode. */
+.map-pseudo-fullscreen {
+	overflow: hidden !important;
+}
+
+.map-pseudo-fullscreen #map {
+	position: fixed !important;
+	top: 0 !important;
+	left: 0 !important;
+	width: 100vw !important;
+	height: 100vh !important;
+	z-index: 99999 !important;
+}
+
+.map-pseudo-fullscreen .map-controls,
+.map-pseudo-fullscreen .coords-overlay,
+.map-pseudo-fullscreen .map-labels-container {
+	z-index: 100000 !important;
+}
+
+.marker-editor {
+	position: absolute;
+	top: 15px;
+	left: 70px;
+	z-index: 1001;
+	width: 300px;
+	padding: 10px;
+	background: rgba(255, 255, 255, 0.97);
+	border: 1px solid rgba(0, 0, 0, 0.1);
+	border-radius: 6px;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+	font-family: sans-serif;
+	font-size: 13px;
+	color: #222;
+}
+.marker-editor[hidden] {
+	display: none;
+}
+.marker-editor-title {
+	font-weight: bold;
+	margin-bottom: 2px;
+}
+.marker-editor-hint,
+.marker-editor-status {
+	color: #666;
+	font-size: 11px;
+	min-height: 14px;
+}
+.marker-editor-icons {
+	display: grid;
+	grid-template-columns: repeat(10, 1fr);
+	gap: 2px;
+	margin: 8px 0;
+}
+.marker-editor-icons button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 26px;
+	padding: 0;
+	background: #f4f4f4;
+	border: 1px solid transparent;
+	border-radius: 3px;
+	cursor: pointer;
+}
+.marker-editor-icons button.selected {
+	border-color: #005fcc;
+	background: #dbe9ff;
+}
+.marker-editor-icons img {
+	width: 16px;
+	height: 16px;
+	image-rendering: pixelated;
+}
+.marker-editor-row img {
+	width: 11px;
+	height: 11px;
+	image-rendering: pixelated;
+}
+.marker-editor-input {
+	box-sizing: border-box;
+	width: 100%;
+	padding: 5px 6px;
+	font-size: 13px;
+}
+.marker-editor-existing {
+	margin-top: 6px;
+}
+.marker-editor-row {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 2px 0;
+}
+.marker-editor-row span {
+	flex: 1;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.marker-editor-row em {
+	color: #888;
+	font-size: 11px;
+}
+.marker-editor-actions {
+	display: flex;
+	gap: 6px;
+	justify-content: flex-end;
+	margin-top: 6px;
+}
+.marker-editor-actions button,
+.marker-editor-row button {
+	cursor: pointer;
+	padding: 3px 10px;
+}
+.marker-editor-actions button.primary {
+	background: #005fcc;
+	border: 1px solid #005fcc;
+	color: #fff;
+	border-radius: 3px;
+}
+
+.marker-sets {
+	position: absolute;
+	top: 15px;
+	right: 15px;
+	z-index: 1000;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 6px;
+	max-width: 560px;
+	padding: 6px 8px;
+	background: rgba(255, 255, 255, 0.95);
+	border: 1px solid rgba(0, 0, 0, 0.1);
+	border-radius: 6px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+	font-family: sans-serif;
+	font-size: 13px;
+	color: #222;
+}
+.marker-sets select,
+.marker-sets button {
+	font-size: 13px;
+	padding: 3px 8px;
+	cursor: pointer;
+}
+.marker-sets-name {
+	font-weight: bold;
+}
+.marker-sets-list {
+	flex-basis: 100%;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	justify-content: flex-end;
+}
+.marker-sets-list[hidden] {
+	display: none;
+}
+.marker-sets-list button.selected {
+	border-color: #005fcc;
+	background: #dbe9ff;
+}
+.marker-sets-msg {
+	flex-basis: 100%;
+	text-align: right;
+	color: #666;
+	font-size: 11px;
+}
+.marker-sets-msg:empty {
+	display: none;
+}
+.map-pseudo-fullscreen .marker-sets,
+.map-pseudo-fullscreen .marker-editor {
+	z-index: 100001 !important;
+}
+
+.tibia-badge {
+	width: 16px;
+	height: 16px;
+	margin-left: 5px;
+	vertical-align: -3px;
+	image-rendering: pixelated;
+}
+.tibia-badge.changed {
+	opacity: 0.45;
+	filter: grayscale(0.6);
+}
+
+.marker-list {
+	flex-basis: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+.marker-list[hidden] {
+	display: none;
+}
+.marker-list input {
+	font-size: 13px;
+	padding: 4px 6px;
+}
+.marker-list-body {
+	max-height: 55vh;
+	overflow-y: auto;
+	display: flex;
+	flex-direction: column;
+	border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+.marker-list-row {
+	display: grid;
+	grid-template-columns: 16px 1fr auto auto;
+	align-items: center;
+	gap: 8px;
+	padding: 4px 4px !important;
+	text-align: left;
+	background: transparent;
+	border: none;
+	border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+	cursor: pointer;
+	font-size: 12px;
+}
+.marker-list-row:hover {
+	background: #eef4ff;
+}
+.marker-list-row img {
+	width: 11px;
+	height: 11px;
+	image-rendering: pixelated;
+}
+.marker-list-name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.marker-list-coords {
+	font-family: monospace;
+	color: #444;
+}
+.marker-list-date,
+.marker-list-empty {
+	color: #888;
+	font-size: 11px;
+}
+.marker-sets button.active {
+	background: #dbe9ff;
+	border-color: #005fcc;
+}

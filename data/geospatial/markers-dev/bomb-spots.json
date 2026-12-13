@@ -1,0 +1,122 @@
+[
+  {
+    "x": 33233,
+    "y": 32704,
+    "z": 7,
+    "icon": "skull",
+    "description": "Ankrahmun Pharaoh Tombs (Tarpit) - entrada [compendium]",
+    "source": "tibiawiki_br:Ankrahmun Pharaoh Tombs (Tarpit)@441727 (mapa: | mapa = 33233,32704,7:2)",
+    "collected_at": "2026-12-09T14:39:53Z",
+    "status": "confirmed"
+  },
+  {
+    "x": 32622,
+    "y": 31925,
+    "z": 10,
+    "icon": "skull",
+    "description": "Dwarf",
+    "source": "tibia-map-ui",
+    "collected_at": "2026-12-11T01:35:25Z",
+    "status": "observed"
+  },
+  {
+    "x": 32629,
+    "y": 31905,
+    "z": 10,
+    "icon": "skull",
+    "description": "Dwarf",
+    "source": "tibia-map-ui",
+    "collected_at": "2026-12-11T01:34:44Z",
+    "status": "observed"
+  },
+  {
+    "x": 32638,
+    "y": 31946,
+    "z": 10,
+    "icon": "skull",
+    "description": "Dwarf",
+    "source": "tibia-map-ui",
+    "collected_at": "2026-12-11T01:35:45Z",
+    "status": "observed"
+  },
+  {
+    "x": 32650,
+    "y": 31889,
+    "z": 10,
+    "icon": "skull",
+    "description": "Rot",
+    "source": "tibia-map-ui",
+    "collected_at": "2026-12-11T01:38:45Z",
+    "status": "observed"
+  },
+  {
+    "x": 32654,
+    "y": 31893,
+    "z": 10,
+    "icon": "skull",
+    "description": "Dwarf",
+    "source": "tibia-map-ui",
+    "collected_at": "2026-12-11T01:39:22Z",
+    "status": "observed"
+  },
+  {
+    "x": 32655,
+    "y": 31585,
+    "z": 10,
+    "icon": "skull",
+    "description": "Champ",
+    "source": "tibia-map-ui",
+    "collected_at": "2026-12-11T05:10:43Z",
+    "status": "observed"
+  },
+  {
+    "x": 32660,
+    "y": 31947,
+    "z": 10,
+    "icon": "skull",
+    "description": "Dwarf",
+    "source": "tibia-map-ui",
+    "collected_at": "2026-12-11T01:37:33Z",
+    "status": "observed"
+  },
+  {
+    "x": 32678,
+    "y": 31588,
+    "z": 10,
+    "icon": "skull",
+    "description": "Champ",
+    "source": "tibia-map-ui",
+    "collected_at": "2026-12-11T05:09:21Z",
+    "status": "observed"
+  },
+  {
+    "x": 32709,
+    "y": 31602,
+    "z": 10,
+    "icon": "skull",
+    "description": "Champ",
+    "source": "tibia-map-ui",
+    "collected_at": "2026-12-11T05:08:28Z",
+    "status": "observed"
+  },
+  {
+    "x": 32637,
+    "y": 31636,
+    "z": 11,
+    "icon": "skull",
+    "description": "Champ",
+    "source": "tibia-map-ui",
+    "collected_at": "2026-12-11T05:12:05Z",
+    "status": "observed"
+  },
+  {
+    "x": 32654,
+    "y": 31618,
+    "z": 11,
+    "icon": "skull",
+    "description": "Champ",
+    "source": "tibia-map-ui",
+    "collected_at": "2026-12-11T05:11:40Z",
+    "status": "observed"
+  }
+]
